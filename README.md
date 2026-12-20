@@ -6,7 +6,7 @@ Programa en C para Linux destinado a administrar, respaldar, recuperar y protege
 
 | Bloque | Implementaciones | Responsable | Estado |
 | --- | --- | --- | --- |
-| A | Menú interactivo, creación de 15 registros y visualización del documento. | Sin asignar | Pendiente |
+| A | Menú interactivo, creación de 15 registros y visualización del documento. | Angelo | En desarrollo |
 | B | Creación del directorio, copia de archivos, generación de respaldo y restauración segura. | Sin asignar | Pendiente |
 | C | Simulación de pérdida de un registro, conteo y comparación del contenido de archivos. | Sin asignar | Pendiente |
 | D | Consulta y modificación de permisos, pruebas de errores e integración. | Sin asignar | Pendiente |
