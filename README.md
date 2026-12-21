@@ -6,7 +6,7 @@ Programa en C para Linux destinado a administrar, respaldar, recuperar y protege
 
 | Bloque | Implementaciones | Responsable | Estado |
 | --- | --- | --- | --- |
-| A | Menú interactivo, creación de 15 registros y visualización del documento. | Angelo | En desarrollo |
+| A | Menú interactivo, creación de 18 registros y visualización del documento. | Angelo | Completado (v1.0) |
 | B | Creación del directorio, copia de archivos, generación de respaldo y restauración segura. | Sin asignar | Pendiente |
 | C | Simulación de pérdida de un registro, conteo y comparación del contenido de archivos. | Sin asignar | Pendiente |
 | D | Consulta y modificación de permisos, pruebas de errores e integración. | Sin asignar | Pendiente |
@@ -17,7 +17,7 @@ Para reclamar un bloque, sustituir "Sin asignar" por el nombre o usuario de GitH
 
 El programa permitirá:
 
-1. Crear el archivo `calificaciones.txt` con 15 registros de estudiantes ficticios.
+1. Crear el archivo `calificaciones.txt` con 18 registros de estudiantes ficticios.
 2. Mostrar el contenido del documento.
 3. Generar una copia de seguridad en el directorio `respaldos/`.
 4. Simular la pérdida de información eliminando un registro del archivo original sin modificar el respaldo.
@@ -43,7 +43,6 @@ El programa comprobará las operaciones de lectura, escritura y cierre, e inform
 ├── respaldos.c     # Respaldo y restauración
 ├── integridad.c    # Pérdida y verificación de registros
 ├── permisos.c      # Consulta y modificación de permisos
-├── sistema.h      # Declaraciones compartidas
 └── README.md
 ```
 
