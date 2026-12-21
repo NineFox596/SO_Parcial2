@@ -8,7 +8,7 @@ Programa en C para Linux destinado a administrar, respaldar, recuperar y protege
 | --- | --- | --- | --- |
 | A | Menú interactivo, creación de 18 registros y visualización del documento. | Angelo | Completado (v1.0) |
 | B | Creación del directorio, copia de archivos, generación de respaldo y restauración segura. | Rigoberto | En desarrollo |
-| C | Simulación de pérdida de un registro, conteo y comparación del contenido de archivos. | Sin asignar | Pendiente |
+| C | Simulación de pérdida de un registro, conteo y comparación del contenido de archivos. | Bastián Sanhueza | En desarrollo |
 | D | Consulta y modificación de permisos, pruebas de errores e integración. | Sin asignar | Pendiente |
 
 Para reclamar un bloque, sustituir "Sin asignar" por el nombre o usuario de GitHub del integrante y cambiar su estado a "En desarrollo". Actualizar el estado a "Completado" cuando las funcionalidades se hayan integrado y probado.
