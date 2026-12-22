@@ -170,8 +170,7 @@ int main(void){
                 break;
 
             case '8':
-                // D: modificarPermisos(archivo_original);
-                printf("Bloque D pendiente de implementacion.\n");
+                modificarPermisos(archivo_original);
                 break;
 
             case '0':
