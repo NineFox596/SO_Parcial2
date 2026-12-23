@@ -146,12 +146,11 @@ int main(void){
                 break;
             // PENDIENTES
             case '3':
-                // B: generarRespaldo(archivo_original, directorio_respaldo, archivo_respaldo);
                 generarRespaldo(archivo_original, directorio_respaldo, archivo_respaldo);
+                printf("Directorio: %s\n", directorio_respaldo);
                 break;
 
             case '4':
-                // C: primera 2 funciones agregadas;
                 simularPerdida(archivo_original, archivo_respaldo);
                 break;
 
@@ -165,11 +164,12 @@ int main(void){
                 break;
 
             case '7':
-                consultarPermisos(archivo_original);
+                //consultarPermisos(archivo_original);
+                printf("Bloque D pendiente de implementacion.\n");
                 break;
 
-            case '8':
-                // D: modificarPermisos(archivo_original);
+            case '8': 
+                //modificarPermisos(archivo_original);
                 printf("Bloque D pendiente de implementacion.\n");
                 break;
 
