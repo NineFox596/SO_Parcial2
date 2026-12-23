@@ -146,8 +146,8 @@ int main(void){
                 break;
             // PENDIENTES
             case '3':
-                // B: generarRespaldo(archivo_original, directorio_respaldo, archivo_respaldo);
-                printf("Bloque B pendiente. Directorio: %s\n", directorio_respaldo);
+                generarRespaldo(archivo_original, directorio_respaldo, archivo_respaldo);
+                printf("Directorio: %s\n", directorio_respaldo);
                 break;
 
             case '4':
@@ -156,8 +156,8 @@ int main(void){
                 break;
 
             case '5':
-                // B: si restaurarArchivo(archivo_respaldo, archivo_original) retorna 0, llamar a mostrarArchivo(archivo_original)
-                printf("Bloque B pendiente. Respaldo: %s\n", archivo_respaldo);
+                restaurarArchivo(archivo_respaldo, archivo_original);
+                printf("Respaldo: %s\n", archivo_respaldo);
                 break;
 
             case '6':
@@ -166,11 +166,12 @@ int main(void){
                 break;
 
             case '7':
-                consultarPermisos(archivo_original);
+                //consultarPermisos(archivo_original);
+                printf("Bloque D pendiente de implementacion.\n");
                 break;
 
-            case '8':
-                // D: modificarPermisos(archivo_original);
+            case '8': 
+                //modificarPermisos(archivo_original);
                 printf("Bloque D pendiente de implementacion.\n");
                 break;
 
