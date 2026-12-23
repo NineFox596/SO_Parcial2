@@ -2,11 +2,13 @@
 
 Programa en C para Linux destinado a administrar, respaldar, recuperar y proteger documentos de calificaciones académicas mediante operaciones sobre archivos y permisos del sistema operativo.
 
+**Felipe que es ese archivo sistema** Ni extencion tiene
+
 ## Estado de desarrollo
 
 | Bloque | Implementaciones | Responsable | Estado |
 | --- | --- | --- | --- |
-| A | Menú interactivo, creación de 18 registros y visualización del documento. | Angelo | Completado (v1.0) |
+| A | Menú interactivo, creación de 18 registros y visualización del documento. | Angelo | Completado (v1.1) |
 | B | Creación del directorio, copia de archivos, generación de respaldo y restauración segura. | Rigoberto | En desarrollo |
 | C | Simulación de pérdida de un registro, conteo y comparación del contenido de archivos. | Bastián Sanhueza | En desarrollo y testeo |
 | D | Consulta y modificación de permisos, pruebas de errores e integración. | Felipe | Testeo |
