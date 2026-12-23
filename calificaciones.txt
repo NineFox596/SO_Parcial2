@@ -15,4 +15,3 @@
 015;Matias R.;5.1
 016;Bastian S.;4.2
 017;Benjamin U.;1.0
-018;Camilo V.;6.5
