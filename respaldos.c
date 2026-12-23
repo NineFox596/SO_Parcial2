@@ -3,9 +3,6 @@
 #include <sys/stat.h>
 #include <fcntl.h>
 
-//al crear el directorio de respaldos por segunda vez y el archivo de califaciones no esta, la informacion que
-//hay en respaldos, se elimina.
-
 
 // Crea el directorio de repaldos y nos regresa un 0 si se creo correctamente o -1 si hubo algun error
 //El nombre del directorio se define en el main.
@@ -41,6 +38,13 @@ int generarRespaldo(const char *origen, const char *directorio, const char *dest
         return -1;
     }
     FILE *origenArchivo = fopen(origen, "rb");
+    //vemos si es que el archivo de origen realmente existe, porque si no comparamos esto
+    //y pasamos directamente a la siguiente linea de codigo, nuestro archivo que es el respaldo
+    //quedara vacio, ya que wb escribira, pero rb no leyo nada
+    if(origenArchivo == NULL){
+        printf("No existe el archivo de calificaciones \n");
+        return -1;
+    }
     FILE *destinoRespaldo = fopen (destino, "wb");
 
     char buffer [1024];
@@ -52,7 +56,7 @@ int generarRespaldo(const char *origen, const char *directorio, const char *dest
 
         if(origenArchivo != NULL) fclose(origenArchivo);
         if(destinoRespaldo != NULL) fclose(destinoRespaldo);
-        return 0;
+        return -1;
     }
     while ((cantidad = fread(
         buffer, 1, sizeof(buffer), origenArchivo  
@@ -68,11 +72,20 @@ int generarRespaldo(const char *origen, const char *directorio, const char *dest
 
     fclose(origenArchivo);
     fclose(destinoRespaldo);
+
+    return 0;
 }
 
-int restaurarArchivo(const char *respaldo, const char *directorio, const char *original){
+//La funcion de restaurarArchivo hace basicamente lo mismo que generarRespaldo, pero a la inversa, osea
+//toma el archivo del directorio y lo vuelve a su ubicación original. 
+//usa variables diferentes eso si, aca usamos respaldo y original.
+int restaurarArchivo(const char *respaldo, const char *original){
 
     FILE *origenArchivo = fopen(respaldo, "rb");
+    if(origenArchivo == NULL){
+        printf("No existe el archivo de respaldo\n");
+        return -1;
+    }
     FILE *destinoRespaldo = fopen (original, "wb");
 
     char buffer [1024];
@@ -84,7 +97,7 @@ int restaurarArchivo(const char *respaldo, const char *directorio, const char *o
 
         if(origenArchivo != NULL) fclose(origenArchivo);
         if(destinoRespaldo != NULL) fclose(destinoRespaldo);
-        return 0;
+        return -1;
     }
     while ((cantidad = fread(
         buffer, 1, sizeof(buffer), origenArchivo  
