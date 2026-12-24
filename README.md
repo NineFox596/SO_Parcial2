@@ -2,8 +2,6 @@
 
 Programa en C para Linux destinado a administrar, respaldar, recuperar y proteger documentos de calificaciones académicas mediante operaciones sobre archivos y permisos del sistema operativo.
 
-**Felipe que es ese archivo sistema** Ni extencion tiene
-
 ## Estado de desarrollo
 
 | Bloque | Implementaciones | Responsable | Estado |
