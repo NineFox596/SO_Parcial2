@@ -2,6 +2,8 @@
 
 // Se crea un registro con id, nombres, y notas
 // Decidi usar la lista de nombres en el exel de notas, e inventar las notas sobre la marcha :D
+// Ahora que lo veo, porque le puse al benja un 1? ._.
+// Tanto comentario que no aporta nada al codigo es la nueva onda profe
 int crearArchivo(const char *ruta){
     const char registros[] =
         "001;Rigoberto A.;6.4\n"
@@ -27,41 +29,46 @@ int crearArchivo(const char *ruta){
     int resultado = 0;
 
     if(archivo == NULL){
-        perror("Error al abrir el documento");
+        perror("Error al abrir el archivo.");
         return -1;
     }
 
     if(fprintf(archivo, "%s", registros) < 0){
-        perror("Error al escribir en el documento");
+        perror("Error al escribir en el archivo.");
         resultado = -1;
     }
 
     // Por si el cerrar llegara a fallar
     // Puede pasar si aun quedan datos por escribir
     if(fclose(archivo) == EOF){
-        perror("Error al cerrar el documento");
+        perror("Error al cerrar el archivo.");
         resultado = -1;
     }
 
+    // Resultado esperado, txt con los 18 alumnos, notas, etc etc
     if(resultado == 0){
-        printf("Documento creado correctamente: %s\n", ruta);
+        printf("Archivo creado correctamente: %s\n", ruta);
         printf("Registros almacenados: 18\n");
     }
 
     return resultado;
 }
 
-// Lee el documento (no modifica el contenido)
+// Lee el txt (no se modifica el contenido)
 int mostrarArchivo(const char *ruta){
     FILE *archivo = fopen(ruta, "r");
     char linea[256];
     int resultado = 0;
 
+    // Error por si no se encuentra el archivo (no existe, o no se encuentra en la misma carpeta)
     if(archivo == NULL){
-        perror("Error al abrir el documento para lectura");
+        perror("Error al abrir el archivo en lectura.");
         return -1;
     }
 
+    // Imprimir datos y lanzar error si no se puede (no existen datos(?) o no hay permiso de lectura(??))
+    // No revisar codigo tras 2 dias, y con 5 horas de sueño, anotado
+    // Ademas, tomando agua, ni cafe me fui a hacer lpm
     while(fgets(linea, sizeof(linea), archivo) != NULL){
         if(printf("%s", linea) < 0){
             perror("Error al mostrar el contenido");
@@ -71,17 +78,20 @@ int mostrarArchivo(const char *ruta){
     }
 
     // fgets retorna NULL tanto al terminar el archivo como ante un error
+    // Errores por no poder leer y cerrar el archivo
+    // Esto era para los permisos? Huh...
     if(ferror(archivo)){
-        perror("Error al leer el documento");
+        perror("Error al leer el archivo");
         resultado = -1;
     }
 
     if(fclose(archivo) == EOF){
-        perror("Error al cerrar el documento");
+        perror("Error al cerrar el archivo");
         resultado = -1;
     }
 
     // Comprueba que la salida pendiente se haya escrito correctamente
+    // Tira error si la salida no logra escribirse
     if(fflush(stdout) == EOF){
         perror("Error en la salida del contenido");
         resultado = -1;
