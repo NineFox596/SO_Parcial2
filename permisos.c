@@ -49,14 +49,12 @@ int consultarPermisos(const char *ruta) {
 
 
 
-
- int modificarPermisos(const char *ruta){
+int modificarPermisos(const char *ruta){
 
     int opcion;
     int permisos;
 
-printf("Modificacion de permisos\n");
-  
+    printf("Modificacion de permisos\n");
     printf("1. Propietario\n");
     printf("2. Grupo\n");
     printf("3. Otros Usuarios\n");
@@ -66,7 +64,7 @@ printf("Modificacion de permisos\n");
     printf("\nSeleccione una opcion: ");
     scanf("%d", &opcion);
 
-    if (opcion == 0)
+    if (opcion == 5)
         return 0;
 
     if (opcion < 1 || opcion > 4) {
@@ -74,16 +72,55 @@ printf("Modificacion de permisos\n");
         return -1;
     }
 
- permisos = seleccionarPermisos(opcion);
+    permisos = seleccionarPermisos(opcion);
 
     if (permisos == -1)
         return -1;
 
-    int resultado = chmod(ruta, (mode_t)permisos);
+    struct stat informacion;
+
+    if (stat(ruta, &informacion) == -1) {
+        perror("Error al consultar permisos");
+        return -1;
+    }
+
+    // Guardamos los permisos actuales del archivo
+    mode_t permisoac = informacion.st_mode & 0777;
+
+    mode_t mascara;
+
+    // Identificamos que categoria queremos modificar
+    switch (opcion) {
+        case 1:
+            mascara = 0700;
+            break;
+
+        case 2:
+            mascara = 0070;
+            break;
+
+        case 3:
+            mascara = 0007;
+            break;
+
+        case 4:
+            mascara = 0777;
+            break;
+
+        default:
+            return -1;
+    }
+
+    // Quitamos los permisos anteriores de la categoria seleccionada,
+    // conservando los permisos de las demas categorias.
+    // Luego agregamos los nuevos permisos elegidos por el usuario.
+    mode_t permisos2 = (permisoac & ~mascara) | permisos;
+
+    int resultado = chmod(ruta, permisos2);
 
     if (resultado == 0) {
         printf("Los permisos han sido modificados\n");
-        printf("Permiso actuales: %03o\n", permisos);
+        printf("Permisos actuales: %03o\n", permisos2);
     } else {
         perror("Error al modificar permisos");
         return -1;
@@ -91,6 +128,9 @@ printf("Modificacion de permisos\n");
 
     return 0;
 }
+
+
+
 
 // se mejoro la interfaz ya que solo los que supieran otal podrian usar bien el programa asi que se implemento esta mejora para mas comodidad
 int seleccionarPermisos(int opcion) {
