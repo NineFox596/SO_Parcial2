@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+int seleccionarPermisos(int opcion);
+
 // Se  crea la funcion de consultar los permisos  
 int consultarPermisos(const char *ruta) {
     struct stat informacion;
@@ -31,27 +33,181 @@ int consultarPermisos(const char *ruta) {
     return 0;
 }
 
-
- int modificarPermisos(const char *ruta) {
-       unsigned int permisos;
-        //se uso unsigned int en ves de int por un problema que no medejo comlilar despues me di cuenta que fue por que tenia que leer octales y esperaba un entero
-      printf("Ingrese los nuevos permisos (ejemplo: 755, 644, 600): ");
-
-     if (scanf("%o", &permisos) != 1) {
-        printf("Error: debe ingresar un valor valido los ermisos tiene que ser entre 000 y 777\n");
-       
-            while (getchar() != '\n');
-
-            return -1;
-        }
-
-
-    // aqui se modifica los permisos al usar chmod junto con la ruta del archivo mas el codigo octal del permiso ingrasado
-int resultado = chmod(ruta, (mode_t)permisos);
+//Recordatorio
+//             Propietario / grupos / otros
+//7 = 4+2+1 (rwx)
+//6 = 4+2 (rw-)
+//5 = 4+1 (r-x)
+//4 = 4 (r--)
+//3 = 2+1 (-wx)
+//2 = 2 (-w-)
+//1 = 1 (--x)
+//0 = nada (---)
 
 
 
-    printf("Los permisos del archivo se modificaron correctamente.\n");
+
+
+
+
+ int modificarPermisos(const char *ruta){
+
+    int opcion;
+    int permisos;
+
+printf("Modificacion de permisos\n");
+  
+    printf("1. Propietario\n");
+    printf("2. Grupo\n");
+    printf("3. Otros Usuarios\n");
+    printf("4. Todos\n");
+    printf("5. Volver\n");
+
+    printf("\nSeleccione una opcion: ");
+    scanf("%d", &opcion);
+
+    if (opcion == 0)
+        return 0;
+
+    if (opcion < 1 || opcion > 4) {
+        printf("Opcion no valida.\n");
+        return -1;
+    }
+
+ permisos = seleccionarPermisos(opcion);
+
+    if (permisos == -1)
+        return -1;
+
+    int resultado = chmod(ruta, (mode_t)permisos);
+
+    if (resultado == 0) {
+        printf("Los permisos han sido modificados\n");
+        printf("Permiso actuales: %03o\n", permisos);
+    } else {
+        perror("Error al modificar permisos");
+        return -1;
+    }
 
     return 0;
+}
+
+// se mejoro la interfaz ya que solo los que supieran otal podrian usar bien el programa asi que se implemento esta mejora para mas comodidad
+int seleccionarPermisos(int opcion) {
+
+    int Eleccion;
+
+    printf("Selecione los permisos que desea asignar\n");
+    // OKEY...SI ME EQUIOQUE PORQUE EL 3 Y EL 4 ESTAN CAMBIADOS PERA QUE FUERA FACIL EN OCATALE PERO BUENO COSA QUE PASAN MEDIA HORA BUSCANDO PORQUE NO SALIA JSJSJS XD 
+    printf("0. Sin permisos\n");
+    printf("1. Solo ejecucion\n");
+    printf("2. Solo escritura\n");
+    printf("3. Solo lectura\n");
+
+    printf("4. Escritura y ejecucion\n");
+    printf("5. Lectura y ejecucion\n");
+    printf("6. Lectura y escritura\n");
+    printf("7. Lectura, escritura y ejecucion\n");
+    printf("Seleccione una opcion: ");
+
+
+    scanf("%d", &Eleccion);
+
+    switch (opcion) {
+
+         case 1: 
+            switch ( Eleccion) {
+                case 0:
+                    return 0000;
+                case 1:
+                    return 0100;
+                case 2:
+                    return 0200;
+                case 3: 
+                    return 0400;
+                case 4:
+                    return 0300;
+                case 5: 
+                    return 0500;
+                case 6: 
+                    return 0600;
+                case 7: 
+                    return 0700;
+            }
+            break;
+
+            case 2: 
+            switch (Eleccion) {
+                case 0:
+                    return 0000;
+                case 1:
+                    return 0010;
+                case 2:
+                    return 0020;
+                case 3: 
+                    return 0040;
+                case 4:
+                    return 0030;
+                case 5: 
+                    return 0050;
+                case 6: 
+                    return 0060;
+                case 7: 
+                    return 0070;
+            }
+            break;
+ case 3: 
+            switch (Eleccion) {
+                case 0:
+                    return 0000;
+                case 1:
+                    return 0001;
+                case 2:
+                    return 0002;
+                case 3: 
+                    return 0004;
+                case 4:
+                    return 0003;
+                case 5: 
+                    return 0005;
+                case 6: 
+                    return 0006;
+                case 7: 
+                    return 0007;
+            }
+            break;
+ case 4: 
+            switch (Eleccion) {
+                case 0:
+                    return 0000;
+                case 1:
+                    return 0111;
+                case 2:
+                    return 0222;
+                case 3: 
+                    return 0444;
+                case 4:
+                    return 0333;
+                case 5: 
+                    return 0555;
+                case 6: 
+                    return 0666;
+                case 7: 
+                    return 0777;
+            }
+            break;
+
+
+
+
+
+
+
+
+
+        default:
+            printf("Opcion ingresada no es\n");
+            return -1;
+            }
+     return -1;
 }
