@@ -151,8 +151,7 @@ int main(void){
                 break;
 
             case '4':
-                // C: simularPerdida(archivo_original, archivo_respaldo);
-                printf("Bloque C pendiente de implementacion.\n");
+                simularPerdida(archivo_original, archivo_respaldo);
                 break;
 
             case '5':
@@ -161,8 +160,7 @@ int main(void){
                 break;
 
             case '6':
-                // C: verificarIntegridad(archivo_original, archivo_respaldo);
-                printf("Bloque C pendiente de implementacion.\n");
+                verificarIntegridad(archivo_original, archivo_respaldo);
                 break;
 
             case '7':
